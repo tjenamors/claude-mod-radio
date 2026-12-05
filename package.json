@@ -13,10 +13,11 @@
     "test:unit": "node --import ./test/support/resolve-ts.mjs --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-include=\"lib/**/*.ts\" --test-coverage-include=\"hooks/**/*.ts\" --test-coverage-include=\"scripts/lib/**/*.mjs\" --test-coverage-exclude=\"**/*.types.ts\" --test-coverage-include-all \"test/unit/**/*.spec.ts\"",
     "test:engine": "claude plugin test .",
     "typecheck": "node scripts/typecheck.mjs",
-    "validate": "claude plugin validate --strict --profile directory ."
+    "validate": "claude plugin validate --strict --profile directory .",
+    "sbom": "npm sbom --sbom-format spdx --package-lock-only"
   },
   "devDependencies": {
-    "@types/node": "24.19.4",
+    "@types/node": "26.6.11",
     "typescript": "5.9.3"
   }
 }

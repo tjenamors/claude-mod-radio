@@ -82,6 +82,10 @@ npm run typecheck    # tsc on the mod and the tests (needs Claude Code's API typ
 npm run validate     # claude plugin validate --strict --profile directory
 ```
 
+`npm run --silent sbom` prints the SBOM (SPDX JSON) of the checked-out `package-lock.json`; the `SBOM` workflow keeps it as an artifact for every change on `main` and attaches it to every release.
+Dependabot opens one grouped pull request per ecosystem a week, and [Pullfrog](https://pullfrog.com/) reviews pull
+requests. Every commit must carry a verified signature.
+
 Load a working copy for one session with `claude --plugin-dir .`; that also lays the API types the typecheck uses.
 
 Layout: `hooks/register.ts` is a thin composition. Every function lives in its own file under `lib/`, takes what

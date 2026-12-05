@@ -3,6 +3,18 @@
 All notable changes to this mod. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 the version follows [Semantic Versioning](https://semver.org/); it lives in `.claude-plugin/plugin.json`.
 
+## [Unreleased]
+
+### Added
+
+- An SBOM (SPDX JSON) of the lockfile for every change on `main` and on every release.
+- Node's types follow Node 26.
+- Weekly grouped Dependabot updates for GitHub Actions and npm, and Pullfrog reviews of pull requests.
+
+### Fixed
+
+- CI runs on Node 26, whose test runner has `--test-coverage-include-all`.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

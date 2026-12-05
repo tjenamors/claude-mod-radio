@@ -1,0 +1,47 @@
+name: SBOM
+
+# The software bill of materials (SPDX JSON) from the checked-out package-lock.json, so it describes exactly the
+# commit the run is for: kept as an artifact for every change on main, and attached to every release. The mod ships
+# no runtime dependencies; the SBOM lists its dev tools.
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Write the SBOM
+        run: npm run --silent sbom > sbom.spdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.spdx.json
+
+  attach:
+    if: github.event_name == 'release'
+    needs: sbom
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sbom
+      - name: Attach it to the release
+        run: gh release upload "$TAG" sbom.spdx.json --clobber --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

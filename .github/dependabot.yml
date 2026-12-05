@@ -1,6 +1,30 @@
 version: 2
+# One grouped pull request per ecosystem a week (security updates come at once, outside the schedule). Each is
+# checked by CI on all three systems, then merged when green and needed, fixed or closed otherwise.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+    commit-message:
+      prefix: build(deps)
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: build(deps-dev)
+    versioning-strategy: increase
+    groups:
+      dev-tools:
+        patterns: ["*"]
+    ignore:
+      # Node's types follow the Node major in .node-version (26); that bump is a deliberate change, not a weekly one.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]

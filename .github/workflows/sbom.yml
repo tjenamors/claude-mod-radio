@@ -1,7 +1,8 @@
 name: SBOM
 
-# The software bill of materials (SPDX JSON) from GitHub's dependency graph: kept as an artifact for every change on
-# main, and attached to every release. The mod ships no runtime dependencies; the SBOM lists its dev tools.
+# The software bill of materials (SPDX JSON) from the checked-out package-lock.json, so it describes exactly the
+# commit the run is for: kept as an artifact for every change on main, and attached to every release. The mod ships
+# no runtime dependencies; the SBOM lists its dev tools.
 on:
   push:
     branches: [main]
@@ -22,10 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
-      - name: Export the SBOM
-        run: node scripts/sbom.mjs --repo "$GITHUB_REPOSITORY" --out sbom.spdx.json
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Write the SBOM
+        run: npm run --silent sbom > sbom.spdx.json
       - uses: actions/upload-artifact@v4
         with:
           name: sbom

@@ -7,7 +7,8 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in `.cl
 
 ### Added
 
-- An SBOM (SPDX JSON) for every change on `main` and on every release.
+- An SBOM (SPDX JSON) of the lockfile for every change on `main` and on every release.
+- Node's types follow Node 26.
 - Weekly grouped Dependabot updates for GitHub Actions and npm, and Pullfrog reviews of pull requests.
 
 ### Fixed

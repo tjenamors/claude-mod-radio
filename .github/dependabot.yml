@@ -25,6 +25,6 @@ updates:
       dev-tools:
         patterns: ["*"]
     ignore:
-      # Node's types follow the Node major in .node-version; that bump is a deliberate change, not a weekly one.
+      # Node's types follow the Node major in .node-version (26); that bump is a deliberate change, not a weekly one.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]

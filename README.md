@@ -82,8 +82,7 @@ npm run typecheck    # tsc on the mod and the tests (needs Claude Code's API typ
 npm run validate     # claude plugin validate --strict --profile directory
 ```
 
-`node scripts/sbom.mjs --repo tjenamors/claude-mod-radio` writes the SBOM (SPDX JSON) from GitHub's dependency
-graph; the `SBOM` workflow keeps it as an artifact for every change on `main` and attaches it to every release.
+`npm run --silent sbom` prints the SBOM (SPDX JSON) of the checked-out `package-lock.json`; the `SBOM` workflow keeps it as an artifact for every change on `main` and attaches it to every release.
 Dependabot opens one grouped pull request per ecosystem a week, and [Pullfrog](https://pullfrog.com/) reviews pull
 requests. Every commit must carry a verified signature.
 

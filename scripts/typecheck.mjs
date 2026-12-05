@@ -8,8 +8,11 @@ import { ENGINE_TYPES, USAGE, parseTypecheckArgs, typecheckPlan } from './lib/ty
 
 const TSC = 'node_modules/typescript/bin/tsc'
 
-/** @param {string} message @param {number} code @returns {never} */
-const exit = (message, code) => {
+/**
+ * A function declaration, not an arrow: only then does a call to a `never` function narrow what follows (TS 7).
+ * @param {string} message @param {number} code @returns {never}
+ */
+function exit(message, code) {
   ;(code === 0 ? console.log : console.error)(message)
   process.exit(code)
 }

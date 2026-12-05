@@ -17,7 +17,7 @@ const SITE = 'https://tjenamors.se/'
 const OPENED = `Opened TjenaMors Radio in your browser: ${SITE}`
 
 /** Loads the module with a recording `on` and a host `$` double (a Linux desktop): nothing of the engine runs. */
-const load = (options: Record<string, unknown> = {}, registeredAs = 'radio') => {
+const load = (options: Record<string, unknown> = {}) => {
   const hooks: Registration[] = []
   const on = (event: string, ...rest: unknown[]) => {
     const registration: Registration = { event, arity: rest.length, hook: rest.at(-1) as Hook }
@@ -39,7 +39,7 @@ const load = (options: Record<string, unknown> = {}, registeredAs = 'radio') => 
     command: {
       register: async (spec: unknown) => {
         host.registered.push(spec)
-        return { command: registeredAs }
+        return { command: 'radio' }
       },
     },
     process: {
@@ -101,11 +101,11 @@ test('hooks session.start and command.run, each with a .catch, nothing else', ()
   ])
 })
 
-test('session.start registers /radio and passes the session on, opening nothing by default', async () => {
+test('session.start registers no command (commands/radio.md declares it) and opens nothing by default', async () => {
   const { host, $, hookFor } = load()
   assert.deepEqual(await hookFor('session.start')($, SESSION, next), SESSION)
   await settle()
-  assert.deepEqual(host.registered, [{ name: 'radio', description: 'Open TjenaMors Radio in your web browser' }])
+  assert.deepEqual(host.registered, [])
   assert.deepEqual(host.argv, [])
   assert.deepEqual(host.urls, [])
 })
@@ -118,7 +118,7 @@ test('with the status line on, session.start shows what is playing and schedules
   assert.deepEqual(host.timers, [63_000])
 })
 
-test('a favorite that starts opens the radio once; /radio afterwards still opens it on request', async () => {
+test('a favorite that starts opens the radio once; /tjenamors:radio afterwards still opens it on request', async () => {
   const { host, $, hookFor } = load({ favorite1: 'Overkill' })
   await hookFor('session.start')($, SESSION, next)
   await new Promise((resolve) => setTimeout(resolve, 20))
@@ -126,7 +126,7 @@ test('a favorite that starts opens the radio once; /radio afterwards still opens
   assert.equal(host.toasts.length, 1)
   assert.match(host.toasts[0] ?? '', /^Your favorite is on TjenaMors Radio: Motörhead – Overkill\. Opened/)
 
-  assert.deepEqual(await hookFor('command.run')($, { command: 'radio', args: '' }, passed), { text: OPENED })
+  assert.deepEqual(await hookFor('command.run')($, { command: 'tjenamors:radio', args: '' }, passed), { text: OPENED })
   assert.deepEqual(host.argv.map((argv) => argv[0]), ['uname', 'sh', 'uname', 'sh'])
 })
 
@@ -153,27 +153,27 @@ test('a session.start hook that failed lets the session start anyway', async () 
   assert.deepEqual(await catchFor('session.start')($, SESSION, next), SESSION)
 })
 
-test('/radio opens the site and answers with the reply', async () => {
+test('/tjenamors:radio opens the site and answers with the reply', async () => {
   const { host, $, hookFor } = load()
   await hookFor('session.start')($, SESSION, next)
-  const answer = await hookFor('command.run')($, { command: 'radio', args: '' }, passed)
+  const answer = await hookFor('command.run')($, { command: 'tjenamors:radio', args: '' }, passed)
   assert.deepEqual(answer, { text: OPENED })
   assert.deepEqual(host.argv.at(-1)?.slice(0, 2), ['sh', '-c'])
 })
 
-test('answers the name the engine registered, and passes every other command on', async () => {
-  const { $, hookFor } = load({}, 'tjenamors-radio:radio')
+test('answers /tjenamors:radio and passes every other command on, Claude Code\'s own /radio included', async () => {
+  const { $, hookFor } = load()
   await hookFor('session.start')($, SESSION, next)
   const run = hookFor('command.run')
-  assert.deepEqual(await run($, { command: 'tjenamors-radio:radio', args: '' }, passed), { text: OPENED })
+  assert.deepEqual(await run($, { command: 'tjenamors:radio', args: '' }, passed), { text: OPENED })
   assert.deepEqual(await run($, { command: 'radio', args: '' }, passed), { passed: { command: 'radio', args: '' } })
   assert.deepEqual(await run($, { command: 'help', args: '' }, passed), { passed: { command: 'help', args: '' } })
 })
 
-test('a /radio hook that failed before calling next still answers with the link', async () => {
+test('a /tjenamors:radio hook that failed before calling next still answers with the link', async () => {
   const { $, catchFor } = load()
   const unreached = Object.assign(async () => assert.fail('next must not run'), { called: false })
-  assert.deepEqual(await catchFor('command.run')($, { command: 'radio', args: '' }, unreached), {
+  assert.deepEqual(await catchFor('command.run')($, { command: 'tjenamors:radio', args: '' }, unreached), {
     text: `Could not open a browser (the radio mod failed). Open TjenaMors Radio yourself: ${SITE}`,
   })
 })

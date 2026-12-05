@@ -1,6 +1,6 @@
 # TjenaMors Radio for Claude Code
 
-Adds `/radio` to Claude Code. It opens [TjenaMors Radio](https://tjenamors.se/), a non-commercial Swedish
+Adds `/tjenamors:radio` to Claude Code. It opens [TjenaMors Radio](https://tjenamors.se/), a non-commercial Swedish
 satirical web radio playing punk, ska and metal around the clock, in your default browser. Works on macOS, Linux,
 Windows and WSL. The site plays the stream, so the mod adds no player and no audio code. If you turn them on, it
 can also show the song on air in the status line and open the radio when a favorite song starts.
@@ -10,7 +10,7 @@ can also show the song on air in the status line and open the radio when a favor
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install tjenamors-radio --marketplace tjenamors/claude-mod-radio
+/plugin install tjenamors --marketplace tjenamors/claude-mod-radio
 ```
 
 Answer `y` to add the marketplace, then pick a scope (user scope loads it in every session).
@@ -18,7 +18,7 @@ Answer `y` to add the marketplace, then pick a scope (user scope loads it in eve
 From a shell:
 
 ```
-claude plugin install tjenamors-radio --marketplace tjenamors/claude-mod-radio
+claude plugin install tjenamors --marketplace tjenamors/claude-mod-radio
 ```
 
 In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace
@@ -27,7 +27,7 @@ with `tjenamors/claude-mod-radio`, then Add plugin.
 ## Use
 
 ```
-/radio
+/tjenamors:radio
 ```
 
 Opens https://tjenamors.se/ in your default browser and says so. It only opens a browser where you would see it;
@@ -42,7 +42,7 @@ otherwise the reply says why and gives the link to open yourself:
 
 | Setting       | Default | What it does                                                                                      |
 | ------------- | ------- | ------------------------------------------------------------------------------------------------- |
-| `autostart`   | off     | Opens the radio once per interactive session, with the same checks as `/radio`.                   |
+| `autostart`   | off     | Opens the radio once per interactive session, with the same checks as `/tjenamors:radio`.         |
 | `nowPlaying`  | off     | Shows the song on air in the status line: `♪ TjenaMors Radio: Artist – Title`.                    |
 | `favorite1`   | empty   | A favorite song: when it starts, the radio opens. One favorite is recommended.                    |
 | `favorite2`, `favorite3` | empty | Up to two more favorites, if you must. Three is the most.                              |
@@ -58,7 +58,7 @@ at least every 2 minutes, backing off up to 5 minutes when the station cannot be
 
 Write a favorite as the song's title or as `Artist - Title`; case, spacing and the kind of dash do not matter. It
 must be the whole name: `Motörhead` alone matches no song, `Ace of Spades` or `Motörhead - Ace of Spades` does.
-When a favorite starts, the radio opens with the same checks as `/radio` and a note says why. It opens:
+When a favorite starts, the radio opens with the same checks as `/tjenamors:radio` and a note says why. It opens:
 
 - only for a song that started at most 30 seconds ago, so starting a session mid-song does nothing,
 - once per play, in one session: with several sessions open, one of them opens it,

@@ -1,6 +1,6 @@
 # Agent Instructions
 
-A Claude Code mod: `/radio` opens https://tjenamors.se/ in the default browser. See README.md for what it does and
+A Claude Code mod: `/tjenamors:radio` opens https://tjenamors.se/ in the default browser. See README.md for what it does and
 how it is built, SECURITY.md for what it may touch.
 
 ## Commands

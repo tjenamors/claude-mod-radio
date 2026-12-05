@@ -1,0 +1,22 @@
+{
+  "name": "tjenamors-radio",
+  "version": "0.1.0",
+  "description": "Adds /radio: opens TjenaMors Radio, Swedish satirical punk, ska and metal web radio, in your default browser on macOS, Linux and Windows.",
+  "author": {
+    "name": "TjenaMors",
+    "url": "https://tjenamors.se/"
+  },
+  "homepage": "https://tjenamors.se/",
+  "repository": "https://github.com/tjenamors/claude-mod-radio",
+  "license": "MIT",
+  "keywords": ["radio", "music", "punk", "ska", "metal", "swedish", "web-radio"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "autostart": {
+      "type": "boolean",
+      "title": "Open the radio when a session starts",
+      "description": "Opens TjenaMors Radio in your browser once per interactive session on this computer (not over SSH or on a phone).",
+      "default": false
+    }
+  }
+}

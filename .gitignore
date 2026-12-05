@@ -1,0 +1,8 @@
+# Written by Claude Code when it loads the mod; never committed.
+.claude-plugin/types/
+node_modules/
+coverage/
+*.log
+.DS_Store
+.env
+.env.*

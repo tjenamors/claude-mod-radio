@@ -1,0 +1,22 @@
+{
+  "name": "claude-mod-radio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Development tooling for the TjenaMors Radio mod; the mod itself needs no install step.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:engine && npm run typecheck && npm run validate",
+    "test:unit": "node --import ./test/support/resolve-ts.mjs --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-include=\"lib/**/*.ts\" --test-coverage-include=\"hooks/**/*.ts\" --test-coverage-include=\"scripts/lib/**/*.mjs\" --test-coverage-exclude=\"**/*.types.ts\" --test-coverage-include-all \"test/unit/**/*.spec.ts\"",
+    "test:engine": "claude plugin test .",
+    "typecheck": "node scripts/typecheck.mjs",
+    "validate": "claude plugin validate --strict --profile directory ."
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3"
+  }
+}

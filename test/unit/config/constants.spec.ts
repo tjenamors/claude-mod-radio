@@ -24,7 +24,7 @@ test('commands/radio.md declares the command under the plugin\'s name, with the 
   const manifest = JSON.parse(await readFile('.claude-plugin/plugin.json', 'utf8')) as { name: string }
   const markdown = await readFile('commands/radio.md', 'utf8')
   assert.equal(`${manifest.name}:radio`, RADIO_COMMAND.name)
-  assert.match(markdown, new RegExp(`^---\\ndescription: ${RADIO_COMMAND.description}\\n---\\n`))
+  assert.match(markdown, new RegExp(`^---\\r?\\ndescription: ${RADIO_COMMAND.description}\\r?\\n---\\r?\\n`))
 })
 
 test('the station name, limits and local surfaces are what the mod relies on', () => {

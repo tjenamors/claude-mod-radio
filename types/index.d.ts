@@ -8,6 +8,6 @@ export type RadioOpened = boolean
 
 declare module 'claude-code' {
   interface PluginState {
-    'tjenamors-radio': { autostartClaimed: AutostartClaimed; radioOpened: RadioOpened }
+    tjenamors: { autostartClaimed: AutostartClaimed; radioOpened: RadioOpened }
   }
 }

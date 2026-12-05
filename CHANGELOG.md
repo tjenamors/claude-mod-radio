@@ -15,8 +15,16 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in `.cl
 - Node's types follow Node 26.
 - Weekly grouped Dependabot updates for GitHub Actions and npm, and Pullfrog reviews of pull requests.
 
+### Changed
+
+- The plugin is now named `tjenamors` and its command is `/tjenamors:radio`. Install it with
+  `/plugin install tjenamors --marketplace tjenamors/claude-mod-radio`; remove `tjenamors-radio` if you installed
+  it, and set its settings again (they were kept under the old name).
+
 ### Fixed
 
+- The command never worked: `/radio` is Claude Code's own, so registering it was refused and the mod added no
+  command. It is now `/tjenamors:radio`, declared by `commands/radio.md` and answered by the mod.
 - CI runs on Node 26, whose test runner has `--test-coverage-include-all`.
 - CI type-checks `lib/`, `scripts/`, the unit specs and test support with `tsc` (all but `hooks/` and its spec,
   which need Claude Code's API types), so a type error like the one TypeScript 7 caused no longer passes green.

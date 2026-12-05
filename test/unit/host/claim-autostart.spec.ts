@@ -30,7 +30,7 @@ const stateHost = (initial: { value: boolean | undefined; version: number }) => 
   }
 }
 
-const REF = { plugin: 'tjenamors-radio', key: 'autostartClaimed' }
+const REF = { plugin: 'tjenamors', key: 'autostartClaimed' }
 
 test('the first session start of a session claims autostart and marks it', async () => {
   const { $, held, refs } = stateHost({ value: undefined, version: 0 })

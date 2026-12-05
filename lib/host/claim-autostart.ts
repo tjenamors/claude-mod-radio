@@ -6,9 +6,9 @@ import type { StateHost } from './state-host.types'
  * the first start in a session gets `true`; a start racing it loses on the version check.
  */
 export async function claimAutostart($: StateHost): Promise<boolean> {
-  const { value, version } = await $.state.get({ plugin: 'tjenamors-radio', key: 'autostartClaimed' })
+  const { value, version } = await $.state.get({ plugin: 'tjenamors', key: 'autostartClaimed' })
   if (value === true) return false
-  const { isSet } = await $.state.set({ plugin: 'tjenamors-radio', key: 'autostartClaimed' }, true, {
+  const { isSet } = await $.state.set({ plugin: 'tjenamors', key: 'autostartClaimed' }, true, {
     ifVersion: version,
   })
   return isSet

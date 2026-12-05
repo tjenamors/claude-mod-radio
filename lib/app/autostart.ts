@@ -24,6 +24,6 @@ export async function autostart(
     if (!isFirstStart || !shouldAutostart(options, session)) return
     $.ui.toast(formatReply(await openAndRemember($)))
   } catch {
-    // Nothing to do: /radio still works, and says why when it cannot.
+    // Nothing to do: /tjenamors:radio still works, and says why when it cannot.
   }
 }

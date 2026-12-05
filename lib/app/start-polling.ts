@@ -35,7 +35,7 @@ export function startPolling(
       const { failures: now, delayMs } = await pollOnce(deps, options, failures)
       $.clock.after(delayMs, () => void look(now))
     } catch {
-      // The host refused the timer: stop looking. /radio still works.
+      // The host refused the timer: stop looking. /tjenamors:radio still works.
     }
   }
   void look(0)

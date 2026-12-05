@@ -9,9 +9,9 @@
   },
   "plugins": [
     {
-      "name": "tjenamors-radio",
+      "name": "tjenamors",
       "source": "./",
-      "description": "Adds /radio: opens TjenaMors Radio in your default browser on macOS, Linux and Windows."
+      "description": "Adds /tjenamors:radio: opens TjenaMors Radio in your default browser on macOS, Linux and Windows."
     }
   ]
 }

@@ -5,7 +5,7 @@ import { markRadioOpened } from '../../../lib/host/mark-radio-opened'
 import { wasRadioOpened } from '../../../lib/host/was-radio-opened'
 import { stateHost } from '../../support/state-host'
 
-const REF = { plugin: 'tjenamors-radio', key: 'radioOpened' }
+const REF = { plugin: 'tjenamors', key: 'radioOpened' }
 
 test('a fresh session has not opened the radio', async () => {
   const { state } = stateHost()

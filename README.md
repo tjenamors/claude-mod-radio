@@ -30,9 +30,6 @@ with `tjenamors/claude-mod-radio`, then Add plugin.
 /tjenamors:radio
 ```
 
-(Not `/radio`: that is Claude Code's own command. The mod's is named after the plugin, as Claude Code names every
-plugin command.)
-
 Opens https://tjenamors.se/ in your default browser and says so. It only opens a browser where you would see it;
 otherwise the reply says why and gives the link to open yourself:
 

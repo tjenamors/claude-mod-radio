@@ -28,7 +28,8 @@ const host = (answers: Array<string | Error>) => {
       set: async (key: 'favoritePlay', value: unknown) => void store.set(key, value),
     },
     clock: {
-      sleep: async () => undefined,
+      // Short waits (the favorite claim) pass at once; the 10 s fetch limit never runs out.
+      sleep: (ms: number) => (ms < 10_000 ? Promise.resolve() : new Promise<void>(() => {})),
       after: (ms: number, fn: () => void) => {
         seen.timers.push({ ms, fn })
         return { cancel: () => {} }

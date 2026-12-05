@@ -13,14 +13,14 @@ const host = (options: { opened?: boolean; claimedBy?: string } = {}) => {
   const store = new Map<string, unknown>(
     options.claimedBy ? [['favoritePlay', { key: 'abc@1', token: options.claimedBy }]] : [],
   )
-  const seen = { argv: [] as Array<readonly string[]>, toasts: [] as string[] }
+  const seen = { argv: [] as Array<readonly string[]>, toasts: [] as string[], sleeps: [] as number[] }
   const $ = {
     state,
     store: {
       get: async (key: 'favoritePlay') => store.get(key),
       set: async (key: 'favoritePlay', value: unknown) => void store.set(key, value),
     },
-    clock: { sleep: async () => undefined },
+    clock: { sleep: async (ms: number) => void seen.sleeps.push(ms) },
     process: {
       run: async (argv: readonly string[]) => {
         seen.argv.push(argv)
@@ -38,14 +38,16 @@ test('the session that claims a favorite\'s play opens the radio and says why', 
   const { $, seen } = host()
   await playFavorite($, song, () => 0.5)
   assert.deepEqual(seen.argv, [['uname', '-s'], ['open', SITE]])
+  assert.equal(seen.sleeps[0], 750)
   assert.deepEqual(seen.toasts, [
     `Your favorite is on TjenaMors Radio: Motörhead – Ace of Spades. Opened TjenaMors Radio in your browser: ${SITE}`,
   ])
 })
 
-test('with the radio already opened this session, no second tab: only a note', async () => {
+test('with the radio already opened this session, it claims at once (winning over other sessions) and only notes it', async () => {
   const { $, seen } = host({ opened: true })
   await playFavorite($, song, () => 0.5)
+  assert.equal(seen.sleeps[0], 0)
   assert.deepEqual(seen.argv, [])
   assert.deepEqual(seen.toasts, ['Your favorite is on TjenaMors Radio: Motörhead – Ace of Spades.'])
 })

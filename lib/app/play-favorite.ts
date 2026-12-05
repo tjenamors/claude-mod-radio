@@ -1,3 +1,4 @@
+import { CLAIM_TIMING } from '../config/claim-timing'
 import { playKey } from '../favorites/play-key'
 import { claimFavoritePlay } from '../host/claim-favorite-play'
 import type { SleepHost } from '../host/sleep-host.types'
@@ -15,11 +16,13 @@ import type { RadioHost } from './radio-host.types'
 export type FavoriteHost = RadioHost & StateHost & StoreHost & SleepHost & ToastHost
 
 /**
- * A favorite just started. The one session that claims this play tells the person; it opens the radio
- * unless this session already did (a second tab would play the stream twice).
+ * A favorite just started. The one session that claims this play tells the person, and opens the radio unless
+ * it already did (a second tab would play the stream twice). A session that already opened the radio claims
+ * without waiting, so it wins over the others and the play ends as a note, not a second tab.
  */
 export async function playFavorite($: FavoriteHost, song: Song, random: () => number = Math.random): Promise<void> {
-  if (!(await claimFavoritePlay($, playKey(song), random))) return
+  const jitterMs = (await wasRadioOpened($)) ? 0 : CLAIM_TIMING.jitterMs
+  if (!(await claimFavoritePlay($, playKey(song), jitterMs, random))) return
   const outcome = (await wasRadioOpened($)) ? undefined : await openAndRemember($)
   $.ui.toast(formatFavoriteReply(songName(song), outcome))
 }

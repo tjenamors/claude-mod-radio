@@ -20,8 +20,8 @@ export const register: Register = (on, options) => {
   on('session.start', async ($, e, next) => {
     command = (await $.command.register(RADIO_COMMAND)).command
     const started = await next(e)
-    void autostart($, settings, e)
-    startPolling($, settings, e)
+    // Polling starts once autostart settled, so a favorite never races it to a second tab.
+    void autostart($, settings, e).then(() => startPolling($, settings, e))
     return started
   }).catch((_$, e, next) => next(e))
 

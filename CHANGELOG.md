@@ -10,7 +10,7 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in `.cl
 - `nowPlaying` setting: the song on air in the status line, from the station's public now-playing API (off by
   default; the mod's only network request, made only when this or a favorite is set).
 - `favorite1` to `favorite3` settings: the radio opens when a favorite song starts, once per play and in one
-  session, never as a second tab. One favorite is recommended.
+  session; a session that already opened the radio only notes it. One favorite is recommended.
 - An SBOM (SPDX JSON) of the lockfile for every change on `main` and on every release.
 - Node's types follow Node 26.
 - Weekly grouped Dependabot updates for GitHub Actions and npm, and Pullfrog reviews of pull requests.

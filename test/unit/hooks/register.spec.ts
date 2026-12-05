@@ -56,7 +56,8 @@ const load = (options: Record<string, unknown> = {}, registeredAs = 'radio') => 
       set: async (key: string, value: unknown) => void store.set(key, value),
     },
     clock: {
-      sleep: async () => undefined,
+      // Short waits (the favorite claim) pass at once; the 10 s fetch limit never runs out.
+      sleep: (ms: number) => (ms < 10_000 ? Promise.resolve() : new Promise<void>(() => {})),
       after: (ms: number) => {
         host.timers.push(ms)
         return { cancel: () => {} }
@@ -124,6 +125,17 @@ test('a favorite that starts opens the radio once; /radio afterwards still opens
   assert.deepEqual(host.argv.map((argv) => argv[0]), ['uname', 'sh'])
   assert.equal(host.toasts.length, 1)
   assert.match(host.toasts[0] ?? '', /^Your favorite is on TjenaMors Radio: Motörhead – Overkill\. Opened/)
+
+  assert.deepEqual(await hookFor('command.run')($, { command: 'radio', args: '' }, passed), { text: OPENED })
+  assert.deepEqual(host.argv.map((argv) => argv[0]), ['uname', 'sh', 'uname', 'sh'])
+})
+
+test('autostart and a favorite at the same session start open one tab: polling waits for autostart', async () => {
+  const { host, $, hookFor } = load({ autostart: true, favorite1: 'Overkill' })
+  await hookFor('session.start')($, SESSION, next)
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  assert.deepEqual(host.argv.map((argv) => argv[0]), ['uname', 'sh'])
+  assert.deepEqual(host.toasts, [OPENED, 'Your favorite is on TjenaMors Radio: Motörhead – Overkill.'])
 })
 
 test('with autostart on, session.start opens the site once and toasts the reply', async () => {

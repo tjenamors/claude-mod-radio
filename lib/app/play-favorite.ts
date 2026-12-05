@@ -18,7 +18,8 @@ export type FavoriteHost = RadioHost & StateHost & StoreHost & SleepHost & Toast
 /**
  * A favorite just started. The one session that claims this play tells the person, and opens the radio unless
  * it already did (a second tab would play the stream twice). A session that already opened the radio claims
- * without waiting, so it wins over the others and the play ends as a note, not a second tab.
+ * without waiting, so it usually wins over sessions that notice the song at about the same moment; one that
+ * noticed it seconds earlier (each session polls on its own schedule) can still claim it first.
  */
 export async function playFavorite($: FavoriteHost, song: Song, random: () => number = Math.random): Promise<void> {
   const jitterMs = (await wasRadioOpened($)) ? 0 : CLAIM_TIMING.jitterMs

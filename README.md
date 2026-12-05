@@ -63,8 +63,10 @@ When a favorite starts, the radio opens with the same checks as `/radio` and a n
 - only for a song that started at most 30 seconds ago, so starting a session mid-song does nothing,
 - once per play, in one session: with several sessions open, one of them opens it,
 - not when the mod already opened the radio in this session (a second tab would play the stream twice): the note
-  then only says your favorite is on. Such a session claims the play first, so the others leave it alone. A
-  radio you opened by hand, or in a session that has since closed, is not known to the mod.
+  then only says your favorite is on. Such a session usually claims the play first, when sessions notice the song
+  within a second or two of each other; sessions poll on their own schedules, so one that notices it seconds
+  earlier can still open a second tab. A radio you opened by hand, or in a session that has since closed, is not
+  known to the mod.
 
 The status line and the notes are drawn by Claude Code; a pane with more (next up, artwork) may come later.
 

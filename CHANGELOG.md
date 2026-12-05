@@ -18,6 +18,8 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in `.cl
 ### Fixed
 
 - CI runs on Node 26, whose test runner has `--test-coverage-include-all`.
+- CI type-checks `lib/`, `scripts/`, the unit specs and test support with `tsc` (all but `hooks/` and its spec,
+  which need Claude Code's API types), so a type error like the one TypeScript 7 caused no longer passes green.
 
 ## [0.1.0] - 2026-12-05
 

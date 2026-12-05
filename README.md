@@ -72,7 +72,7 @@ address: see the site's own privacy notes at https://tjenamors.se/om/.
 
 ## Development
 
-Node 24 or newer and Claude Code. `npm ci` installs the two dev tools (TypeScript and Node's types).
+Node 26 or newer and Claude Code. `npm ci` installs the two dev tools (TypeScript and Node's types).
 
 ```
 npm test             # all of the below

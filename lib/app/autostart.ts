@@ -2,9 +2,10 @@ import type { RadioOptions } from '../config/radio-options.types'
 import { claimAutostart } from '../host/claim-autostart'
 import type { StateHost } from '../host/state-host.types'
 import type { ToastHost } from '../host/toast-host.types'
+import { formatReply } from '../reply/format-reply'
 import type { SessionShape } from '../session/session-shape.types'
 import { shouldAutostart } from '../session/should-autostart'
-import { createHostRadio } from './create-host-radio'
+import { openAndRemember } from './open-and-remember'
 import type { RadioHost } from './radio-host.types'
 
 /**
@@ -21,7 +22,7 @@ export async function autostart(
   try {
     const isFirstStart = await claimAutostart($)
     if (!isFirstStart || !shouldAutostart(options, session)) return
-    $.ui.toast(await createHostRadio($).open())
+    $.ui.toast(formatReply(await openAndRemember($)))
   } catch {
     // Nothing to do: /radio still works, and says why when it cannot.
   }

@@ -2,8 +2,8 @@
 
 Adds `/radio` to Claude Code. It opens [TjenaMors Radio](https://tjenamors.se/), a non-commercial Swedish
 satirical web radio playing punk, ska and metal around the clock, in your default browser. Works on macOS, Linux,
-Windows and WSL. The site plays the stream, so the mod adds no player, no audio code and no network calls of its
-own.
+Windows and WSL. The site plays the stream, so the mod adds no player and no audio code. If you turn them on, it
+can also show the song on air in the status line and open the radio when a favorite song starts.
 
 ## Install
 
@@ -40,12 +40,35 @@ otherwise the reply says why and gives the link to open yourself:
 
 ## Settings
 
-| Setting     | Default | What it does                                                                        |
-| ----------- | ------- | ----------------------------------------------------------------------------------- |
-| `autostart` | off     | Opens the radio once per interactive session, with the same checks as `/radio`. |
+| Setting       | Default | What it does                                                                                      |
+| ------------- | ------- | ------------------------------------------------------------------------------------------------- |
+| `autostart`   | off     | Opens the radio once per interactive session, with the same checks as `/radio`.                   |
+| `nowPlaying`  | off     | Shows the song on air in the status line: `♪ TjenaMors Radio: Artist – Title`.                    |
+| `favorite1`   | empty   | A favorite song: when it starts, the radio opens. One favorite is recommended.                    |
+| `favorite2`, `favorite3` | empty | Up to two more favorites, if you must. Three is the most.                              |
 
-Change it in `/config`, or under `pluginConfigs` in `~/.claude/settings.json`. Turning it on mid-session takes
-effect from the next session: the mod reloads on a settings change, and a reload never opens the radio again.
+Change them in `/config`, or under `pluginConfigs` in `~/.claude/settings.json`. Turning autostart on mid-session
+takes effect from the next session: the mod reloads on a settings change, and a reload never opens the radio again.
+
+### Now playing and favorites
+
+Both are off until you turn on `nowPlaying` or write a favorite; then, in interactive sessions only (never
+`claude -p`), the mod asks the station what is on air: once a song, just after it ends, at most every 15 seconds and
+at least every 2 minutes, backing off up to 5 minutes when the station cannot be reached.
+
+Write a favorite as the song's title or as `Artist - Title`; case, spacing and the kind of dash do not matter. It
+must be the whole name: `Motörhead` alone matches no song, `Ace of Spades` or `Motörhead - Ace of Spades` does.
+When a favorite starts, the radio opens with the same checks as `/radio` and a note says why. It opens:
+
+- only for a song that started at most 30 seconds ago, so starting a session mid-song does nothing,
+- once per play, in one session: with several sessions open, one of them opens it,
+- not when the mod already opened the radio in this session (a second tab would play the stream twice): the note
+  then only says your favorite is on. Such a session usually claims the play first, when sessions notice the song
+  within a second or two of each other; sessions poll on their own schedules, so one that notices it seconds
+  earlier can still open a second tab. A radio you opened by hand, or in a session that has since closed, is not
+  known to the mod.
+
+The status line and the notes are drawn by Claude Code; a pane with more (next up, artwork) may come later.
 
 ## How it opens the browser
 
@@ -66,9 +89,16 @@ the opener names reach the script as arguments (`$1`, `$@`), never as script tex
 ## Privacy
 
 No tracking, no analytics, no data sent anywhere by the mod. It reads six environment variables (`OS`,
-`WSL_DISTRO_NAME`, `SSH_CONNECTION`, `SSH_TTY`, `DISPLAY`, `WAYLAND_DISPLAY`) only to decide the above, and keeps one
-flag for the length of the session (whether autostart already ran). Opening the site is the same as typing its
-address: see the site's own privacy notes at https://tjenamors.se/om/.
+`WSL_DISTRO_NAME`, `SSH_CONNECTION`, `SSH_TTY`, `DISPLAY`, `WAYLAND_DISPLAY`) only to decide the above, and keeps two
+flags for the length of the session (whether autostart already ran, whether it opened the radio).
+
+With `nowPlaying` on or a favorite written, and only then, it makes one kind of request: a plain `GET` of the
+station's public now-playing API, https://radio.tjenamors.se/api/nowplaying/1, through Claude Code. It sends no
+cookies, no identifiers and nothing about you, your favorites or your session; like any request, the server sees
+your IP address. To agree with other sessions on who opens the radio for a favorite, it keeps one entry in its
+own store file in your Claude Code configuration: the last favorite play claimed (a song id and time, and a random
+token). Opening the site is the same as typing its address: see the site's own privacy notes at
+https://tjenamors.se/om/.
 
 ## Development
 

@@ -1,4 +1,6 @@
-/** The mod's one action: open the radio and say how it went. */
+import type { OpenOutcome } from '../open/open-outcome.types'
+
+/** The mod's one action: try to open the radio, and hand back how it went. */
 export type Radio = {
-  readonly open: () => Promise<string>
+  readonly attempt: () => Promise<OpenOutcome>
 }

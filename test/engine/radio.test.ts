@@ -69,6 +69,31 @@ test('with autostart on, the first session start opens the site once and toasts 
     expect(host.toasts).toEqual([OPENED])
   })
 
+test('with the status line on, the session shows the song on air from the station\'s API',
+  { options: { nowPlaying: true } }, async ($, on) => {
+    const host = linuxDesktop(on)
+    const urls: string[] = []
+    const status: Array<string | undefined> = []
+    on('http.fetch', (_, e) => {
+      urls.push(e.url)
+      const text = JSON.stringify({
+        is_online: true,
+        now_playing: { played_at: 1, elapsed: 40, remaining: 100, song: { id: 'a', artist: 'Motörhead', title: 'Overkill' } },
+      })
+      return { value: { status: 200, ok: true, headers: {}, text } }
+    })
+    on('ui.status', (_, e) => {
+      status.push(e.text)
+      return { value: undefined }
+    })
+    await $.session.start(SESSION)
+    await host.settle()
+
+    expect(urls).toEqual(['https://radio.tjenamors.se/api/nowplaying/1'])
+    expect(status.at(-1)).toBe('♪ TjenaMors Radio: Motörhead – Overkill')
+    expect(host.argv).toEqual([])
+  })
+
 test('a session start opens nothing while autostart is off', async ($, on) => {
   const host = linuxDesktop(on)
   await $.session.start(SESSION)

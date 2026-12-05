@@ -28,7 +28,7 @@ const host = (claimed = false) => {
   return { seen, $ }
 }
 
-const ON = { isAutostart: true }
+const ON = { isAutostart: true, isNowPlaying: false, favorites: [] }
 const INTERACTIVE = { isInteractive: true }
 
 test('the first start of a session opens the radio and toasts the reply', async () => {
@@ -46,7 +46,7 @@ test('a later start in the same session (a reload) opens nothing', async () => {
 
 test('turned off, the first start still claims the session, so turning it on later opens nothing', async () => {
   const { seen, $ } = host()
-  await autostart($, { isAutostart: false }, INTERACTIVE)
+  await autostart($, { isAutostart: false, isNowPlaying: false, favorites: [] }, INTERACTIVE)
   assert.equal(seen.claimed, true)
   assert.deepEqual(seen.argv, [])
 })

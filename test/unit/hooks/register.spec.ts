@@ -3,6 +3,12 @@ import assert from 'node:assert/strict'
 
 import { register } from '../../../hooks/register'
 import { exited } from '../../support/fake-runner'
+import { stateHost } from '../../support/state-host'
+
+const ON_AIR = JSON.stringify({
+  is_online: true,
+  now_playing: { played_at: 1, elapsed: 2, remaining: 60, song: { id: 'abc', artist: 'Motörhead', title: 'Overkill' } },
+})
 
 type Hook = (...args: unknown[]) => unknown
 type Registration = { event: string; arity: number; hook: Hook; onError?: Hook }
@@ -19,8 +25,16 @@ const load = (options: Record<string, unknown> = {}, registeredAs = 'radio') => 
     return { catch: (handler: Hook) => void (registration.onError = handler) }
   }
   register(on as never, options as never)
-  const host = { registered: [] as unknown[], toasts: [] as string[], argv: [] as Array<readonly string[]> }
-  let claimed = false
+  const host = {
+    registered: [] as unknown[],
+    toasts: [] as string[],
+    argv: [] as Array<readonly string[]>,
+    urls: [] as string[],
+    status: [] as Array<string | undefined>,
+    timers: [] as number[],
+  }
+  const { state } = stateHost()
+  const store = new Map<string, unknown>()
   const $ = {
     command: {
       register: async (spec: unknown) => {
@@ -36,14 +50,29 @@ const load = (options: Record<string, unknown> = {}, registeredAs = 'radio') => 
     },
     env: { get: async (name: string) => (name === 'DISPLAY' ? ':0' : undefined) },
     session: { surfaces: async () => ['terminal'] },
-    state: {
-      get: async () => ({ value: claimed || undefined, version: claimed ? 1 : 0 }),
-      set: async () => {
-        claimed = true
-        return { isSet: true, version: 1 }
+    state,
+    store: {
+      get: async (key: string) => store.get(key),
+      set: async (key: string, value: unknown) => void store.set(key, value),
+    },
+    clock: {
+      // Short waits (the favorite claim) pass at once; the 10 s fetch limit never runs out.
+      sleep: (ms: number) => (ms < 10_000 ? Promise.resolve() : new Promise<void>(() => {})),
+      after: (ms: number) => {
+        host.timers.push(ms)
+        return { cancel: () => {} }
       },
     },
-    ui: { toast: (text: string) => void host.toasts.push(text) },
+    http: {
+      fetch: async (url: string) => {
+        host.urls.push(url)
+        return { status: 200, ok: true, text: ON_AIR }
+      },
+    },
+    ui: {
+      toast: (text: string) => void host.toasts.push(text),
+      status: (text: string | undefined) => void host.status.push(text),
+    },
   }
   const registrationFor = (event: string): Registration => {
     const found = hooks.find((one) => one.event === event)
@@ -78,6 +107,35 @@ test('session.start registers /radio and passes the session on, opening nothing 
   await settle()
   assert.deepEqual(host.registered, [{ name: 'radio', description: 'Open TjenaMors Radio in your web browser' }])
   assert.deepEqual(host.argv, [])
+  assert.deepEqual(host.urls, [])
+})
+
+test('with the status line on, session.start shows what is playing and schedules the next look', async () => {
+  const { host, $, hookFor } = load({ nowPlaying: true })
+  await hookFor('session.start')($, SESSION, next)
+  await settle()
+  assert.deepEqual(host.status, ['♪ TjenaMors Radio: Motörhead – Overkill'])
+  assert.deepEqual(host.timers, [63_000])
+})
+
+test('a favorite that starts opens the radio once; /radio afterwards still opens it on request', async () => {
+  const { host, $, hookFor } = load({ favorite1: 'Overkill' })
+  await hookFor('session.start')($, SESSION, next)
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  assert.deepEqual(host.argv.map((argv) => argv[0]), ['uname', 'sh'])
+  assert.equal(host.toasts.length, 1)
+  assert.match(host.toasts[0] ?? '', /^Your favorite is on TjenaMors Radio: Motörhead – Overkill\. Opened/)
+
+  assert.deepEqual(await hookFor('command.run')($, { command: 'radio', args: '' }, passed), { text: OPENED })
+  assert.deepEqual(host.argv.map((argv) => argv[0]), ['uname', 'sh', 'uname', 'sh'])
+})
+
+test('autostart and a favorite at the same session start open one tab: polling waits for autostart', async () => {
+  const { host, $, hookFor } = load({ autostart: true, favorite1: 'Overkill' })
+  await hookFor('session.start')($, SESSION, next)
+  await new Promise((resolve) => setTimeout(resolve, 20))
+  assert.deepEqual(host.argv.map((argv) => argv[0]), ['uname', 'sh'])
+  assert.deepEqual(host.toasts, [OPENED, 'Your favorite is on TjenaMors Radio: Motörhead – Overkill.'])
 })
 
 test('with autostart on, session.start opens the site once and toasts the reply', async () => {

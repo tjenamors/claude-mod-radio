@@ -2,7 +2,6 @@ import { SITE_URL } from '../config/site-url'
 import type { OpenOutcome } from '../open/open-outcome.types'
 import { openUrl } from '../open/open-url'
 import { detectPlatform } from '../platform/detect-platform'
-import { formatReply } from '../reply/format-reply'
 import { whyNoDisplay } from '../session/why-no-display'
 import { whyNotLocal } from '../session/why-not-local'
 import type { RadioDeps } from './radio-deps.types'
@@ -10,7 +9,7 @@ import type { Radio } from './radio.types'
 
 /**
  * Composes the radio: open the site only where the person would see the browser (drawn on this
- * computer, not over SSH, a screen to show on), on the platform's own opener, and word the reply.
+ * computer, not over SSH, a screen to show on), on the platform's own opener, and say how it went.
  */
 export function createRadio({ run, readEnv, readSurfaces }: RadioDeps, url: string = SITE_URL): Radio {
   const attempt = async (): Promise<OpenOutcome> => {
@@ -22,5 +21,5 @@ export function createRadio({ run, readEnv, readSurfaces }: RadioDeps, url: stri
     if (noDisplay) return { isOpened: false, url, reason: noDisplay }
     return openUrl({ run, platform }, url)
   }
-  return { open: async () => formatReply(await attempt()) }
+  return { attempt }
 }

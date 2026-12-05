@@ -38,6 +38,7 @@ What Claude Code does on each open pull request, Dependabot's included:
 ## Rules
 
 - No personal details in any file, commit message, PR or comment (no names, emails or accounts beyond what git
-  itself records). No tracking, no network calls from the mod.
+  itself records). No tracking. The only network call is the opt-in `GET` of the station's now-playing API
+  (`lib/config/now-playing-url.ts`); add no other, and keep README's Privacy and SECURITY.md in step with it.
 - Conventional Commits (`feat:`, `fix(scope):`, `build(deps):`, `ci:`).
 - Update CHANGELOG.md under `[Unreleased]` with every user-visible change.

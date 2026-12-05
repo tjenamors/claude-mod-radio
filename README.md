@@ -109,7 +109,7 @@ npm test             # all of the below
 npm run test:unit    # node --test with a 100% line, branch and function coverage gate
 npm run test:engine  # claude plugin test: the hooks under the real engine
 npm run typecheck    # tsc on the mod and the tests (needs Claude Code's API types, see --help)
-npm run typecheck:scripts  # tsc on scripts/ alone (Node's types only; CI runs this one)
+npm run typecheck:node     # the part of typecheck that needs only Node's types (CI runs it; npm test via typecheck)
 npm run validate     # claude plugin validate --strict --profile directory
 ```
 

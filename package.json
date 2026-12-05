@@ -15,7 +15,7 @@
     "typecheck": "node scripts/typecheck.mjs",
     "validate": "claude plugin validate --strict --profile directory .",
     "sbom": "npm sbom --sbom-format spdx --package-lock-only",
-    "typecheck:scripts": "tsc -p tsconfig.scripts.json"
+    "typecheck:node": "tsc -p tsconfig.node.json"
   },
   "devDependencies": {
     "@types/node": "26.6.11",

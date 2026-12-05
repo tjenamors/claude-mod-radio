@@ -25,10 +25,10 @@ jobs:
           node-version-file: .node-version
       - name: Install dev tools
         run: npm ci --ignore-scripts
-      # scripts/ needs only Node's types, so it is type-checked here; the full typecheck needs the engine's
-      # API types and still runs locally (#10).
-      - name: Type-check scripts/
-        run: npm run typecheck:scripts
+      # Everything that needs only Node's types (lib, scripts, unit specs, test support) is type-checked here.
+      # hooks/ and its spec need the engine's API types: validate covers hooks/, the rest runs locally (#10).
+      - name: Type-check (Node types only)
+        run: npm run typecheck:node
       - name: Unit tests, 100% coverage
         run: npm run test:unit
       - name: Claude Code CLI (pinned; validate and plugin test need no login)

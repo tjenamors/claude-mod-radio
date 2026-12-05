@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.test.json",
+  "include": ["types", "lib", "scripts", "test/unit", "test/support"],
+  "exclude": ["test/unit/hooks/register.spec.ts"]
+}

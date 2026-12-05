@@ -1,12 +1,15 @@
-/** The part of the engine's `$.state` the mod uses: one boolean per session, written only if unchanged. */
+/** The mod's session flags in `$.state`: whether autostart already ran, and whether the radio was opened. */
+export type StateKey = 'autostartClaimed' | 'radioOpened'
+
+/** The part of the engine's `$.state` the mod uses: booleans for the session, optionally written only if unchanged. */
 export type StateHost = {
   readonly state: {
-    readonly get: (ref: { readonly plugin: 'tjenamors-radio'; readonly key: 'autostartClaimed' }) =>
+    readonly get: (ref: { readonly plugin: 'tjenamors-radio'; readonly key: StateKey }) =>
       Promise<{ readonly value: boolean | undefined; readonly version: number }>
     readonly set: (
-      ref: { readonly plugin: 'tjenamors-radio'; readonly key: 'autostartClaimed' },
+      ref: { readonly plugin: 'tjenamors-radio'; readonly key: StateKey },
       value: boolean,
-      options: { readonly ifVersion: number },
+      options?: { readonly ifVersion: number },
     ) => Promise<{ readonly isSet: boolean }>
   }
 }

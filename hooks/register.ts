@@ -1,12 +1,17 @@
 import type { Register } from 'claude-code'
 
 import { autostart } from '../lib/app/autostart'
-import { createHostRadio } from '../lib/app/create-host-radio'
+import { openAndRemember } from '../lib/app/open-and-remember'
+import { startPolling } from '../lib/app/start-polling'
 import { RADIO_COMMAND } from '../lib/config/radio-command'
 import { readOptions } from '../lib/config/read-options'
 import { fallbackReply } from '../lib/reply/fallback-reply'
+import { formatReply } from '../lib/reply/format-reply'
 
-/** Adds /radio, and with autostart on opens the radio once as an interactive session starts. */
+/**
+ * Adds /radio; with autostart on, opens the radio once as an interactive session starts; with the status line
+ * on or a favorite named, looks at what is on air and shows it, or opens the radio when a favorite starts.
+ */
 export const register: Register = (on, options) => {
   const settings = readOptions(options)
   // The name the engine registered /radio under; it may differ from the one asked for.
@@ -16,9 +21,11 @@ export const register: Register = (on, options) => {
     command = (await $.command.register(RADIO_COMMAND)).command
     const started = await next(e)
     void autostart($, settings, e)
+    startPolling($, settings, e)
     return started
   }).catch((_$, e, next) => next(e))
 
-  on('command.run', async ($, e, next) => (e.command === command ? { text: await createHostRadio($).open() } : next(e)))
+  on('command.run', async ($, e, next) =>
+    e.command === command ? { text: formatReply(await openAndRemember($)) } : next(e))
     .catch((_$, e, next) => (next.called ? next(e) : { text: fallbackReply() }))
 }

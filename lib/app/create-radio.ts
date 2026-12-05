@@ -22,5 +22,5 @@ export function createRadio({ run, readEnv, readSurfaces }: RadioDeps, url: stri
     if (noDisplay) return { isOpened: false, url, reason: noDisplay }
     return openUrl({ run, platform }, url)
   }
-  return { open: async () => formatReply(await attempt()) }
+  return { attempt, open: async () => formatReply(await attempt()) }
 }

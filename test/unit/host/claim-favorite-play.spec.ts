@@ -1,0 +1,50 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+
+import { claimFavoritePlay } from '../../../lib/host/claim-favorite-play'
+
+/** A $.store shared by sessions, and a clock that records its sleeps and lets a test act during one. */
+const host = (initial?: unknown, duringSettle?: (store: Map<string, unknown>) => void) => {
+  const store = new Map<string, unknown>(initial === undefined ? [] : [['favoritePlay', initial]])
+  const sleeps: number[] = []
+  const $ = {
+    store: {
+      get: async (key: 'favoritePlay') => store.get(key),
+      set: async (key: 'favoritePlay', value: unknown) => void store.set(key, value),
+    },
+    clock: {
+      sleep: async (ms: number) => {
+        sleeps.push(ms)
+        if (sleeps.length === 2) duringSettle?.(store)
+      },
+    },
+  }
+  return { $, store, sleeps }
+}
+
+const random = () => 0.5
+
+test('the first session to see a play claims it, after a jittered wait and a settle', async () => {
+  const { $, store, sleeps } = host()
+  assert.equal(await claimFavoritePlay($, 'abc@1', random), true)
+  assert.deepEqual(store.get('favoritePlay'), { key: 'abc@1', token: 'i' })
+  assert.deepEqual(sleeps, [750, 500])
+})
+
+test('a play already claimed (by another session, or before a reload) is not claimed again', async () => {
+  const { $, sleeps } = host({ key: 'abc@1', token: 'other' })
+  assert.equal(await claimFavoritePlay($, 'abc@1', random), false)
+  assert.deepEqual(sleeps, [750])
+})
+
+test('an older play or an unreadable entry does not stand in the way', async () => {
+  assert.equal(await claimFavoritePlay(host({ key: 'abc@0', token: 'x' }).$, 'abc@1', random), true)
+  assert.equal(await claimFavoritePlay(host('junk').$, 'abc@1', random), true)
+})
+
+test('a session whose write was overwritten while it settled loses the claim', async () => {
+  const { $ } = host(undefined, (store) => store.set('favoritePlay', { key: 'abc@1', token: 'other' }))
+  assert.equal(await claimFavoritePlay($, 'abc@1', random), false)
+  const cleared = host(undefined, (store) => store.delete('favoritePlay'))
+  assert.equal(await claimFavoritePlay(cleared.$, 'abc@1', random), false)
+})

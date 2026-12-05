@@ -10,9 +10,16 @@ What the mod does on your computer, all of it:
   opener names reach it as arguments, so no shell parses the URL.
 - Hands the opener only an `https` URL without credentials, written exactly as the URL parser writes it back; the
   URL is fixed to https://tjenamors.se/.
-- Keeps one boolean in the session's state (whether autostart already ran) and shows a toast after autostart.
+- Keeps two booleans in the session's state (whether autostart already ran, whether it opened the radio) and shows
+  a toast after autostart or when a favorite starts.
+- Only with `nowPlaying` on or a favorite written, and only in interactive sessions: sends a plain `GET`, without
+  credentials or a body, to the fixed URL https://radio.tjenamors.se/api/nowplaying/1 through Claude Code's
+  `$.http.fetch`, about once a song. The answer is parsed as JSON and only the song's id, artist, title and timing
+  are read; it is shown as text and never run, opened or passed to a program.
+- With a favorite written: keeps one entry in its own `$.store` file under the Claude Code configuration (the last
+  favorite play claimed: song id, start time, random token), so that only one session opens the radio for it.
 
-It reads no files, sends nothing over the network and stores nothing beyond the session.
+It reads no files and sends nothing else over the network.
 
 ## Reporting a vulnerability
 

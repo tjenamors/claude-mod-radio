@@ -6,9 +6,9 @@ import type { On } from 'claude-code'
 const SITE = 'https://tjenamors.se/'
 const OPENED = `Opened TjenaMors Radio in your browser: ${SITE}`
 const SESSION = { cwd: '/', surface: 'terminal', isInteractive: true } as const
-// /radio as a person types it at the prompt of an 80-column terminal.
+// /tjenamors:radio as a person types it at the prompt of an 80-column terminal.
 const RADIO = {
-  command: 'radio',
+  command: 'tjenamors:radio',
   args: '',
   origin: { kind: 'composer' },
   presentation: { isFullscreen: false, columns: 80 },
@@ -20,7 +20,6 @@ const linuxDesktop = (on: On, surfaces: readonly ('terminal' | 'mobile')[] = ['t
   const clock = mock.clock(on)
   mock.env(on, { DISPLAY: ':0' })
   const host: Host = { argv: [], toasts: [], settle: () => clock.settle() }
-  on('command.register', () => ({ value: { command: 'radio' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('session.surfaces', () => ({ value: surfaces }))
   on('process.run', (_, e) => {
@@ -35,7 +34,7 @@ const linuxDesktop = (on: On, surfaces: readonly ('terminal' | 'mobile')[] = ['t
   return host
 }
 
-test('/radio starts xdg-open detached on a Linux desktop and answers with the link', async ($, on) => {
+test('/tjenamors:radio starts xdg-open detached on a Linux desktop and answers with the link', async ($, on) => {
   const host = linuxDesktop(on)
   await $.session.start(SESSION)
 
@@ -46,7 +45,7 @@ test('/radio starts xdg-open detached on a Linux desktop and answers with the li
   expect(host.argv[1]?.slice(-2)).toEqual([SITE, 'xdg-open'])
 })
 
-test('/radio sent from a phone opens nothing and hands over the link', async ($, on) => {
+test('/tjenamors:radio sent from a phone opens nothing and hands over the link', async ($, on) => {
   const host = linuxDesktop(on, ['mobile'])
   await $.session.start(SESSION)
 

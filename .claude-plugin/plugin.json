@@ -1,7 +1,7 @@
 {
-  "name": "tjenamors-radio",
+  "name": "tjenamors",
   "version": "0.1.0",
-  "description": "Adds /radio: opens TjenaMors Radio, Swedish satirical punk, ska and metal web radio, in your default browser on macOS, Linux and Windows.",
+  "description": "Adds /tjenamors:radio: opens TjenaMors Radio, Swedish satirical punk, ska and metal web radio, in your default browser on macOS, Linux and Windows.",
   "author": {
     "name": "TjenaMors",
     "url": "https://tjenamors.se/"

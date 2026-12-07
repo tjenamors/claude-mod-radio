@@ -6,8 +6,9 @@
 /** The headless command that loads the skill. Logged out it then ends with "Not logged in". */
 export const CLI_ARGV = ['-p', '/plugin-authoring']
 
-/** Credentials the CLI reads from the environment; none may reach it. */
-const CREDENTIALS = ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'CLAUDE_CODE_OAUTH_TOKEN']
+/** Whatever leads the CLI to a model: its credentials, provider switches, profiles and addresses. */
+const isModelRoute = (/** @type {string} */ name) =>
+  /^(ANTHROPIC_|CLAUDE_)/i.test(name) || /^AWS_BEARER_TOKEN_BEDROCK$/i.test(name)
 
 /** A port nothing listens on: should the CLI get as far as a model call, it reaches nobody. */
 const NOWHERE = 'http://127.0.0.1:9'
@@ -38,14 +39,15 @@ export function parseEngineTypesArgs(argv) {
 }
 
 /**
- * The CLI's environment: the caller's, without credentials, with its config and temp folders under `scratch`,
+ * The CLI's environment: the caller's, without any ANTHROPIC_ or CLAUDE_ variable (credentials, provider
+ * switches and the like), with its config and temp folders under `scratch`,
  * its API address pointing nowhere and its telemetry and other nonessential traffic off.
  * @param {Readonly<Record<string, string | undefined>>} env
  * @param {string} scratch
  * @returns {Record<string, string | undefined>}
  */
 export function isolatedEnv(env, scratch) {
-  const kept = Object.fromEntries(Object.entries(env).filter(([name]) => !CREDENTIALS.includes(name)))
+  const kept = Object.fromEntries(Object.entries(env).filter(([name]) => !isModelRoute(name)))
   return {
     ...kept,
     CLAUDE_CONFIG_DIR: `${scratch}/config`,

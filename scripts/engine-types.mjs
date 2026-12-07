@@ -33,7 +33,9 @@ const find = () => {
   }
 }
 
+// In the scratch folder, so no project's .claude/ settings or hooks take part.
 const cli = spawn('claude', CLI_ARGV, {
+  cwd: scratch,
   env: isolatedEnv(process.env, scratch),
   stdio: 'ignore',
   shell: process.platform === 'win32',

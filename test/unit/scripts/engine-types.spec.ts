@@ -21,6 +21,9 @@ test('the CLI runs logged out, in its own folders, against an address that answe
   const env = isolatedEnv({
     PATH: '/bin', ANTHROPIC_API_KEY: 'k', ANTHROPIC_AUTH_TOKEN: 't', CLAUDE_CODE_OAUTH_TOKEN: 'o',
     CLAUDE_CONFIG_DIR: '/mine', ANTHROPIC_BASE_URL: 'https://example.invalid',
+    // Every other way to a model: a provider switch, its own key and address, a profile.
+    CLAUDE_CODE_USE_BEDROCK: '1', CLAUDE_CODE_USE_VERTEX: '1', ANTHROPIC_FOUNDRY_API_KEY: 'f',
+    ANTHROPIC_VERTEX_BASE_URL: 'https://v.invalid', ANTHROPIC_PROFILE: 'p', AWS_BEARER_TOKEN_BEDROCK: 'b',
   }, '/scratch')
   assert.deepEqual(env, {
     PATH: '/bin',

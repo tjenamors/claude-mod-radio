@@ -109,7 +109,8 @@ npm test             # all of the below
 npm run test:unit    # node --test with a 100% line, branch and function coverage gate
 npm run test:engine  # claude plugin test: the hooks under the real engine
 npm run typecheck    # tsc on the mod and the tests (needs Claude Code's API types, see --help)
-npm run typecheck:node     # the part of typecheck that needs only Node's types (CI runs it; npm test via typecheck)
+npm run typecheck:node     # the part of typecheck that needs only Node's types
+npm run typecheck:ci       # lays the installed CLI's API types, then typecheck (CI runs it)
 npm run validate     # claude plugin validate --strict --profile directory
 ```
 
@@ -117,7 +118,9 @@ npm run validate     # claude plugin validate --strict --profile directory
 Dependabot opens one grouped pull request per ecosystem a week, and [Pullfrog](https://pullfrog.com/) reviews pull
 requests. Every commit must carry a verified signature.
 
-Load a working copy for one session with `claude --plugin-dir .`; that also lays the API types the typecheck uses.
+`npm run typecheck` reads Claude Code's API types from `.claude-plugin/types/`. `node scripts/engine-types.mjs`
+lays them from the installed CLI, logged out and without a model call; loading a working copy for one session with
+`claude --plugin-dir .` lays them too.
 
 Layout: `hooks/register.ts` is a thin composition. Every function lives in its own file under `lib/`, takes what
 it needs from the engine injected (`$` narrowed to the nouns it calls), and has a spec under `test/unit/`. Files

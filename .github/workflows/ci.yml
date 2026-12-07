@@ -25,17 +25,18 @@ jobs:
           node-version-file: .node-version
       - name: Install dev tools
         run: npm ci --ignore-scripts
-      # Everything that needs only Node's types (lib, scripts, unit specs, test support) is type-checked here.
-      # hooks/ and its spec need the engine's API types: validate covers hooks/, the rest runs locally (#10).
+      # Everything that needs only Node's types (lib, scripts, unit specs, test support), on every runner.
       - name: Type-check (Node types only)
         run: npm run typecheck:node
       - name: Unit tests, 100% coverage
         run: npm run test:unit
       - name: Claude Code CLI (pinned; validate and plugin test need no login)
         run: npm install --global @anthropic-ai/claude-code@2.1.325
+      # All of it, hooks/ and its spec included, against the pinned CLI's own API types. Once is enough.
+      - name: Type-check (with the engine's API types)
+        if: runner.os == 'Linux'
+        run: npm run typecheck:ci
       - name: Engine tests
         run: npm run test:engine
-      # Also type-checks the hooks module and everything it imports against the engine's own API types.
-      # (npm run typecheck needs those types laid by a loaded mod, so it runs locally as part of npm test.)
       - name: Validate (strict, plugin directory profile)
         run: npm run validate

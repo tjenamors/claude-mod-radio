@@ -49,8 +49,8 @@ export function parseTypecheckArgs(argv) {
  */
 export function typecheckPlan({ hasEngineTypes, typesFrom }) {
   if (!hasEngineTypes && !typesFrom) {
-    return { error: `no Claude Code types at ${ENGINE_TYPES}: load the mod once (claude --plugin-dir .) `
-      + 'or pass --types-from <claude-code.d.ts>' }
+    return { error: `no Claude Code types at ${ENGINE_TYPES}: lay them (node scripts/engine-types.mjs), `
+      + 'load the mod once (claude --plugin-dir .) or pass --types-from <claude-code.d.ts>' }
   }
   /** @type {Step[]} */
   const lay = typesFrom ? [{ kind: 'copy', from: typesFrom, to: ENGINE_TYPES }] : []

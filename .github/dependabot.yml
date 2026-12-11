@@ -2,6 +2,8 @@ version: 2
 # Version updates every day, held back by a cooldown: an npm patch waits 1 day, every other release 14 days.
 # Patches come as one grouped pull request per ecosystem that pr-sweep merges when it is green; minor and major
 # updates come as another group and stay an ordinary pull request for review. Security updates ignore the cooldown.
+# The actions are pinned by major tag (@v7), so Dependabot proposes only majors for them: those land in
+# actions-updates, and actions-patches stays empty until an action is pinned more precisely.
 updates:
   - package-ecosystem: github-actions
     directory: /

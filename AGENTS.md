@@ -15,7 +15,7 @@ failing spec first. Scripts are thin runners over pure, tested functions in `scr
 
 ## Pull requests: reviewed by Pullfrog, changed only by the maintainer's own Claude Code
 
-Every change reaches `main` through a pull request, squash-merged, branch deleted. Two parties work on them:
+Every change reaches `main` through a pull request, squash-merged, branch deleted. Three parties work on them:
 
 - **Pullfrog** (GitHub App, `.github/workflows/pullfrog.yml`) reviews every pull request: when it opens, when a draft
   goes ready, and on new commits. It only comments. It never pushes code, opens fix PRs or resolves its own
@@ -27,7 +27,8 @@ Every change reaches `main` through a pull request, squash-merged, branch delete
   "from A to B" keeps the major.minor, all three `check` jobs green. Every other Dependabot pull request (minor,
   major) stays an ordinary pull request for review, as below.
 
-What Claude Code does on each open pull request, Dependabot's included:
+What Claude Code does on each open pull request, Dependabot's included (a patch pull request that pr-sweep merges
+may close before these steps run):
 
 1. Read the diff, the CI checks (`check` on ubuntu, macos and windows) and every Pullfrog review comment.
 2. A Pullfrog finding that holds: fix it on the PR branch with a signed commit, reply on the thread with what changed,

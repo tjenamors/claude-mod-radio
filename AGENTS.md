@@ -24,11 +24,11 @@ Every change reaches `main` through a pull request, squash-merged, branch delete
   merges or closes. Its commits carry the maintainer's verified SSH signature (the repo's ruleset refuses unsigned
   commits on every branch).
 - **pr-sweep** (the maintainer's scheduled sweep) merges Dependabot's patch pull requests alone: one commit, every
-  "from A to B" keeps the major.minor, all three `check` jobs green. Every other Dependabot pull request (minor,
-  major) stays an ordinary pull request for review, as below.
+  "from A to B" keeps the major.minor, all three `check` jobs green, no review asking for changes and no unresolved
+  review thread. Every other Dependabot pull request (minor, major) stays an ordinary pull request for review, as
+  below.
 
-What Claude Code does on each open pull request, Dependabot's included (a patch pull request that pr-sweep merges
-may close before these steps run):
+What Claude Code does on each open pull request, Dependabot's included:
 
 1. Read the diff, the CI checks (`check` on ubuntu, macos and windows) and every Pullfrog review comment.
 2. A Pullfrog finding that holds: fix it on the PR branch with a signed commit, reply on the thread with what changed,

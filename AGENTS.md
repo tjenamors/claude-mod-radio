@@ -23,6 +23,9 @@ Every change reaches `main` through a pull request, squash-merged, branch delete
 - **Claude Code on the maintainer's computer** makes every change: it reads Pullfrog's reviews and CI, then fixes,
   merges or closes. Its commits carry the maintainer's verified SSH signature (the repo's ruleset refuses unsigned
   commits on every branch).
+- **pr-sweep** (the maintainer's scheduled sweep) merges Dependabot's patch pull requests alone: one commit, every
+  "from A to B" keeps the major.minor, all three `check` jobs green. Every other Dependabot pull request (minor,
+  major) stays an ordinary pull request for review, as below.
 
 What Claude Code does on each open pull request, Dependabot's included:
 

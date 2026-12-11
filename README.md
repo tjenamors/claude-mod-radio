@@ -115,8 +115,8 @@ npm run validate     # claude plugin validate --strict --profile directory
 ```
 
 `npm run --silent sbom` prints the SBOM (SPDX JSON) of the checked-out `package-lock.json`; the `SBOM` workflow keeps it as an artifact for every change on `main` and attaches it to every release.
-Dependabot opens one grouped pull request per ecosystem a week, and [Pullfrog](https://pullfrog.com/) reviews pull
-requests. Every commit must carry a verified signature.
+Dependabot updates daily after a cooldown (patches grouped apart from minor and major updates), and
+[Pullfrog](https://pullfrog.com/) reviews pull requests. Every commit must carry a verified signature.
 
 `npm run typecheck` reads Claude Code's API types from `.claude-plugin/types/`. `node scripts/engine-types.mjs`
 lays them from the installed CLI, logged out and without a model call; loading a working copy for one session with

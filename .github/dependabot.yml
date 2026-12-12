@@ -1,30 +1,41 @@
 version: 2
-# One grouped pull request per ecosystem a week (security updates come at once, outside the schedule). Each is
-# checked by CI on all three systems, then merged when green and needed, fixed or closed otherwise.
+# Version updates every day, held back by a cooldown: an npm patch waits 1 day, every other release 14 days.
+# Patches come as one grouped pull request per ecosystem that pr-sweep merges when it is green; minor and major
+# updates come as another group and stay an ordinary pull request for review. Security updates ignore the cooldown.
+# The actions are pinned by major tag (@v7), so Dependabot proposes only majors for them: those land in
+# actions-updates, and actions-patches stays empty until an action is pinned more precisely.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: daily
+    # GitHub Actions supports no per-semver cooldown, only the default: every action update waits 14 days.
+    cooldown:
+      default-days: 14
     commit-message:
       prefix: build(deps)
     groups:
-      actions:
-        patterns: ["*"]
+      actions-patches:
+        update-types: [patch]
+      actions-updates:
+        update-types: [minor, major]
 
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: daily
+    cooldown:
+      default-days: 14
+      semver-patch-days: 1
     commit-message:
       prefix: build(deps-dev)
     versioning-strategy: increase
     groups:
-      dev-tools:
-        patterns: ["*"]
+      dev-tools-patches:
+        update-types: [patch]
+      dev-tools-updates:
+        update-types: [minor, major]
     ignore:
-      # Node's types follow the Node major in .node-version (26); that bump is a deliberate change, not a weekly one.
+      # Node's types follow the Node major in .node-version (26); that bump is a deliberate change.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]

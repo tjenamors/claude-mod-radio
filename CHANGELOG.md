@@ -13,7 +13,8 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in `.cl
   session; a session that already opened the radio only notes it. One favorite is recommended.
 - An SBOM (SPDX JSON) of the lockfile for every change on `main` and on every release.
 - Node's types follow Node 26.
-- Weekly grouped Dependabot updates for GitHub Actions and npm, and Pullfrog reviews of pull requests.
+- Daily Dependabot updates for GitHub Actions and npm after a cooldown, patches grouped apart from minor and major
+  updates, and Pullfrog reviews of pull requests.
 
 ### Changed
 

@@ -17,5 +17,5 @@ test('once marked, the session remembers the radio was opened, apart from the au
   await markRadioOpened({ state })
   assert.equal(await wasRadioOpened({ state }), true)
   assert.deepEqual(refs, [REF, REF])
-  assert.equal(held.has('autostartClaimed'), false)
+  assert.equal(held.has('radioAutostartClaimed'), false)
 })

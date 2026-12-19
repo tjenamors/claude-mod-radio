@@ -57,7 +57,7 @@ test('/tjenamors:radio sent from a phone opens nothing and hands over the link',
 })
 
 test('with autostart on, the first session start opens the site once and toasts the reply',
-  { options: { autostart: true } }, async ($, on) => {
+  { options: { radioAutostart: true } }, async ($, on) => {
     const host = linuxDesktop(on)
     await $.session.start(SESSION)
     await host.settle()
@@ -69,7 +69,7 @@ test('with autostart on, the first session start opens the site once and toasts 
   })
 
 test('with the status line on, the session shows the song on air from the station\'s API',
-  { options: { nowPlaying: true } }, async ($, on) => {
+  { options: { radioNowPlaying: true } }, async ($, on) => {
     const host = linuxDesktop(on)
     const urls: string[] = []
     const status: Array<string | undefined> = []

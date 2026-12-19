@@ -24,8 +24,8 @@ const host = (answers: Array<string | Error>) => {
   const $ = {
     state,
     store: {
-      get: async (key: 'favoritePlay') => store.get(key),
-      set: async (key: 'favoritePlay', value: unknown) => void store.set(key, value),
+      get: async (key: 'radioFavoritePlay') => store.get(key),
+      set: async (key: 'radioFavoritePlay', value: unknown) => void store.set(key, value),
     },
     clock: {
       // Short waits (the favorite claim) pass at once; the 10 s fetch limit never runs out.

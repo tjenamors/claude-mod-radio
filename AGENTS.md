@@ -1,7 +1,7 @@
 # Agent Instructions
 
-A Claude Code mod: `/tjenamors:radio` opens https://tjenamors.se/ in the default browser. See README.md for what it does and
-how it is built, SECURITY.md for what it may touch.
+A Claude Code mod: `/tjenamors:radio` opens https://tjenamors.se/ in the default browser. See README.md for what it does,
+docs/ for how it behaves and is built, SECURITY.md for what it may touch.
 
 ## Commands
 
@@ -43,6 +43,6 @@ What Claude Code does on each open pull request, Dependabot's included:
 
 - No personal details in any file, commit message, PR or comment (no names, emails or accounts beyond what git
   itself records). No tracking. The only network call is the opt-in `GET` of the station's now-playing API
-  (`lib/config/now-playing-url.ts`); add no other, and keep README's Privacy and SECURITY.md in step with it.
+  (`lib/config/now-playing-url.ts`); add no other, and keep docs/privacy.md and SECURITY.md in step with it.
 - Conventional Commits (`feat:`, `fix(scope):`, `build(deps):`, `ci:`).
 - Update CHANGELOG.md under `[Unreleased]` with every user-visible change.

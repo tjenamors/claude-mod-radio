@@ -8,7 +8,7 @@
   },
   "homepage": "https://tjenamors.se/",
   "repository": "https://github.com/tjenamors/claude-mod-radio",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "keywords": ["radio", "music", "punk", "ska", "metal", "swedish", "web-radio"],
   "types": "./types/index.d.ts",
   "userConfig": {

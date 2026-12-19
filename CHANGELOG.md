@@ -18,6 +18,8 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in `.cl
 
 ### Changed
 
+- The licence is now the GNU Affero General Public License v3.0 (`AGPL-3.0-only`), the same as the
+  `tjenamors` plugin; 0.1.0 and earlier stay available under MIT.
 - The plugin is now named `tjenamors` and its command is `/tjenamors:radio`. Install it with
   `/plugin install tjenamors --marketplace tjenamors/claude-mod-radio`; remove `tjenamors-radio` if you installed
   it, and set its settings again (they were kept under the old name).

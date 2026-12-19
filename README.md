@@ -129,4 +129,4 @@ named `*.types.ts` hold types alone and are left out of coverage; a spec checks 
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The station's name and icon belong to TjenaMors.
+GNU AGPL-3.0, see [LICENSE](LICENSE). The station's name and icon belong to TjenaMors.

@@ -1,6 +1,6 @@
 {
   "name": "claude-mod-radio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Development tooling for the TjenaMors Radio mod; the mod itself needs no install step.",
   "license": "AGPL-3.0-only",

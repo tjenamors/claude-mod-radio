@@ -111,7 +111,7 @@ test('session.start registers no command (commands/radio.md declares it) and ope
 })
 
 test('with the status line on, session.start shows what is playing and schedules the next look', async () => {
-  const { host, $, hookFor } = load({ nowPlaying: true })
+  const { host, $, hookFor } = load({ radioNowPlaying: true })
   await hookFor('session.start')($, SESSION, next)
   await settle()
   assert.deepEqual(host.status, ['♪ TjenaMors Radio: Motörhead – Overkill'])
@@ -119,7 +119,7 @@ test('with the status line on, session.start shows what is playing and schedules
 })
 
 test('a favorite that starts opens the radio once; /tjenamors:radio afterwards still opens it on request', async () => {
-  const { host, $, hookFor } = load({ favorite1: 'Overkill' })
+  const { host, $, hookFor } = load({ radioFavorite1: 'Overkill' })
   await hookFor('session.start')($, SESSION, next)
   await new Promise((resolve) => setTimeout(resolve, 20))
   assert.deepEqual(host.argv.map((argv) => argv[0]), ['uname', 'sh'])
@@ -131,7 +131,7 @@ test('a favorite that starts opens the radio once; /tjenamors:radio afterwards s
 })
 
 test('autostart and a favorite at the same session start open one tab: polling waits for autostart', async () => {
-  const { host, $, hookFor } = load({ autostart: true, favorite1: 'Overkill' })
+  const { host, $, hookFor } = load({ radioAutostart: true, radioFavorite1: 'Overkill' })
   await hookFor('session.start')($, SESSION, next)
   await new Promise((resolve) => setTimeout(resolve, 20))
   assert.deepEqual(host.argv.map((argv) => argv[0]), ['uname', 'sh'])
@@ -139,7 +139,7 @@ test('autostart and a favorite at the same session start open one tab: polling w
 })
 
 test('with autostart on, session.start opens the site once and toasts the reply', async () => {
-  const { host, $, hookFor } = load({ autostart: true })
+  const { host, $, hookFor } = load({ radioAutostart: true })
   await hookFor('session.start')($, SESSION, next)
   await settle()
   await hookFor('session.start')($, SESSION, next)

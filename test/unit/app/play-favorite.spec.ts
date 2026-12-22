@@ -11,14 +11,14 @@ const song = { id: 'abc', artist: 'Motörhead', title: 'Ace of Spades', playedAt
 const host = (options: { opened?: boolean; claimedBy?: string } = {}) => {
   const { state } = stateHost(options.opened ? { radioOpened: true } : {})
   const store = new Map<string, unknown>(
-    options.claimedBy ? [['favoritePlay', { key: 'abc@1', token: options.claimedBy }]] : [],
+    options.claimedBy ? [['radioFavoritePlay', { key: 'abc@1', token: options.claimedBy }]] : [],
   )
   const seen = { argv: [] as Array<readonly string[]>, toasts: [] as string[], sleeps: [] as number[] }
   const $ = {
     state,
     store: {
-      get: async (key: 'favoritePlay') => store.get(key),
-      set: async (key: 'favoritePlay', value: unknown) => void store.set(key, value),
+      get: async (key: 'radioFavoritePlay') => store.get(key),
+      set: async (key: 'radioFavoritePlay', value: unknown) => void store.set(key, value),
     },
     clock: { sleep: async (ms: number) => void seen.sleeps.push(ms) },
     process: {

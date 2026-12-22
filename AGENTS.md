@@ -29,8 +29,8 @@ Every change reaches `main` through a pull request, squash-merged, branch delete
 
 - **Pullfrog** (`.github/workflows/pullfrog.yml`) reviews every pull request but Dependabot's. It only comments:
   keep "code pushes" off in its console.
-- **Claude Code** makes, merges and closes every change, Dependabot's included, with the maintainer's verified
-  SSH signature (the ruleset refuses unsigned commits on every branch).
+- **Claude Code** makes, merges and closes every change, Dependabot's included. Its commits carry the maintainer's
+  verified SSH signature (the ruleset refuses unsigned commits on every branch); GitHub signs the squash merges.
 
 On each open pull request, Dependabot's included, Claude Code:
 
@@ -50,12 +50,14 @@ After a merge, the umbrella `tjenamors/claude-plugin` moves its submodule pointe
 
 - Every setting, `$.state` and `$.store` key starts with `radio` (`radioAutostart`, `radioOpened`,
   `radioFavoritePlay`); `test/unit/config/manifest-keys.spec.ts` checks the settings. Defaults stay off or empty.
-- No hardcoded values outside `lib/config/`: URLs, timeouts and limits live there, one per file.
+- The mod's URLs, timeouts and limits (`lib/`, `hooks/`) live in `lib/config/`, one per file. Tooling under `scripts/`
+  keeps its own defaults as flags; never move them into the mod.
 - No personal details in any file, commit message, PR or comment, no AI attribution lines. No tracking. The only
   network call is the opt-in `GET` of the station's now-playing API (`lib/config/now-playing-url.ts`); add no
   other, and keep docs/privacy.md and SECURITY.md in step with it.
-- Conventional Commits (`feat:`, `fix(scope):`, `build(deps):`, `ci:`). Update CHANGELOG.md under `[Unreleased]`
-  with every user-visible change and raise `version` in `.claude-plugin/plugin.json` and `package.json` together.
+- Conventional Commits (`feat:`, `fix(scope):`, `build(deps):`, `ci:`). Note every user-visible change in CHANGELOG.md
+  under `[Unreleased]`. A release raises `version` in `.claude-plugin/plugin.json` and, with
+  `npm version --no-git-tag-version`, in `package.json` and `package-lock.json`, all to the same value.
 - AGPL-3.0-only. README.md and this file stay under 80 lines; longer text goes in `docs/`, linked from README.md.
 - This file is the agent instructions; `.claude/CLAUDE.md` imports it. Put no CLAUDE.md at the root: `validate
   --strict` refuses one at a plugin root.

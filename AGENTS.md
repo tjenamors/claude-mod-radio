@@ -1,7 +1,16 @@
-# Agent Instructions
+# Agent instructions
 
-A Claude Code mod: `/tjenamors:radio` opens https://tjenamors.se/ in the default browser. See README.md for what it does,
-docs/ for how it behaves and is built, SECURITY.md for what it may touch.
+The radio mod of the `tjenamors` plugin for Claude Code: `/tjenamors:radio` opens https://tjenamors.se/ in the default
+browser, and, when turned on, shows the song on air and opens the radio when a favorite starts. People install it
+from `tjenamors/claude-plugin`, which carries this repository as the submodule `plugins/tjenamors/mods/radio`; the
+`.claude-plugin/plugin.json` here is for development only. README.md says what it does,
+[docs/development.md](docs/development.md) how it is built and tested, SECURITY.md what it may touch.
+
+## Made for Claude, changed only by Claude Code
+
+This repository is made for Claude and Claude Code only. The only approved coding agent is Anthropic's Claude Code,
+run by the maintainer. No other coding agent (Copilot, Codex, Cursor, Gemini, Aider or the like) may
+change code, push commits or open pull requests here. Pullfrog only reviews, and Dependabot only proposes updates.
 
 ## Commands
 
@@ -10,39 +19,43 @@ npm ci        # TypeScript and Node's types, nothing else
 npm test      # unit tests (100% coverage gate), engine tests, typecheck, validate
 ```
 
-Node 26 or newer. Every function lives in its own file under `lib/` with a spec under `test/unit/`; write the
-failing spec first. Scripts are thin runners over pure, tested functions in `scripts/lib/`.
+Node 26 or newer (`.node-version`) and Claude Code. Every function lives in its own file under `lib/` with a spec
+under `test/unit/`; write the failing spec first. `hooks/register.ts` only composes them. Scripts are thin runners
+over pure, tested functions in `scripts/lib/`.
 
-## Pull requests: reviewed by Pullfrog, changed only by the maintainer's own Claude Code
+## Pull requests
 
-Every change reaches `main` through a pull request, squash-merged, branch deleted. Three parties work on them:
+Every change reaches `main` through a pull request, squash-merged, branch deleted.
 
-- **Pullfrog** (GitHub App, `.github/workflows/pullfrog.yml`) reviews every pull request but Dependabot's: when it
-  opens, when a draft goes ready, and on new commits. It only comments. It never pushes code, opens fix PRs or
-  resolves its own threads: keep "code pushes" off in its console.
-- **Claude Code on the maintainer's computer** makes every change: it reads Pullfrog's reviews and CI, then fixes,
-  merges or closes. Its commits carry the maintainer's verified SSH signature (the repo's ruleset refuses unsigned
-  commits on every branch).
-- **pr-sweep** (the maintainer's daily sweep) squash-merges a Dependabot pull request only when it is a patch (one
-  commit, every "from A to B" keeps the major.minor), all three `check` jobs passed, GitHub reports it mergeable, no
-  review asks for changes and no thread is unresolved. It never edits or pushes. Every other Dependabot pull request
-  (minor, major, mixed) is reviewed as below.
+- **Pullfrog** (`.github/workflows/pullfrog.yml`) reviews every pull request but Dependabot's. It only comments:
+  keep "code pushes" off in its console.
+- **Claude Code** makes, merges and closes every change, Dependabot's included, with the maintainer's verified
+  SSH signature (the ruleset refuses unsigned commits on every branch).
 
-What Claude Code does on each open pull request, Dependabot's included:
+On each open pull request, Dependabot's included, Claude Code:
 
-1. Read the diff, the CI checks (`check` on ubuntu, macos and windows) and every Pullfrog review comment.
-2. A Pullfrog finding that holds: fix it on the PR branch with a signed commit, reply on the thread with what changed,
-   and resolve it. One that does not hold: reply why, then resolve it. Never leave a thread unanswered.
-3. Merge (squash, delete the branch) only when all three `check` jobs are green, every review thread is answered and
-   the change is wanted. Never merge a red, pending or missing check.
-4. Close with a one-line reason when the change is not needed (superseded, a deliberate pin, an ignored major).
-   A Dependabot PR that is only behind or conflicting gets `@dependabot rebase` first.
-5. Never push to `main`, never force-push, never bypass the ruleset.
+1. Reads the diff, the CI checks (`check` on ubuntu, macos and windows) and every Pullfrog comment.
+2. Fixes a finding that holds with a signed commit on the PR branch, replies with what changed and resolves the
+   thread; replies why to one that does not hold, then resolves it. No thread stays unanswered.
+3. Merges (squash, delete the branch) only when all three `check` jobs are green, every thread is answered and the
+   change is wanted. Never with a red, pending or missing check.
+4. Closes with a one-line reason a change that is not needed. A Dependabot PR that is only behind or conflicting
+   gets `@dependabot rebase` first.
+5. Never pushes to `main`, never force-pushes, never bypasses the ruleset, never tags (the maintainer tags).
+
+After a merge, the umbrella `tjenamors/claude-plugin` moves its submodule pointer to the new `main` commit and runs
+`npm run sync`; that is a pull request there, not here.
 
 ## Rules
 
-- No personal details in any file, commit message, PR or comment (no names, emails or accounts beyond what git
-  itself records). No tracking. The only network call is the opt-in `GET` of the station's now-playing API
-  (`lib/config/now-playing-url.ts`); add no other, and keep docs/privacy.md and SECURITY.md in step with it.
-- Conventional Commits (`feat:`, `fix(scope):`, `build(deps):`, `ci:`).
-- Update CHANGELOG.md under `[Unreleased]` with every user-visible change.
+- Every setting, `$.state` and `$.store` key starts with `radio` (`radioAutostart`, `radioOpened`,
+  `radioFavoritePlay`); `test/unit/config/manifest-keys.spec.ts` checks the settings. Defaults stay off or empty.
+- No hardcoded values outside `lib/config/`: URLs, timeouts and limits live there, one per file.
+- No personal details in any file, commit message, PR or comment, no AI attribution lines. No tracking. The only
+  network call is the opt-in `GET` of the station's now-playing API (`lib/config/now-playing-url.ts`); add no
+  other, and keep docs/privacy.md and SECURITY.md in step with it.
+- Conventional Commits (`feat:`, `fix(scope):`, `build(deps):`, `ci:`). Update CHANGELOG.md under `[Unreleased]`
+  with every user-visible change and raise `version` in `.claude-plugin/plugin.json` and `package.json` together.
+- AGPL-3.0-only. README.md and this file stay under 80 lines; longer text goes in `docs/`, linked from README.md.
+- This file is the agent instructions; `.claude/CLAUDE.md` imports it. Put no CLAUDE.md at the root: `validate
+  --strict` refuses one at a plugin root.
